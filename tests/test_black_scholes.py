@@ -1,5 +1,5 @@
 import pytest
-from src.black_scholes import bs_call, bs_put
+from src.black_scholes import bs_call, bs_put, call_delta, gamma, vega
 
 def test_hull_example_call():
     # Hull's example from Book 4: stock 42, strike 40, rate 10%, vol 20%, 6 months
@@ -10,3 +10,15 @@ def test_hull_example_put():
     # Same Hull example: the put should come out near 0.81
     price = bs_put(S=42, K=40, r=0.10, sigma=0.20, T=0.5)
     assert price == pytest.approx(0.81, abs=0.01)
+
+def test_call_delta():
+    d = call_delta(S=42, K=40, r=0.10, sigma=0.20, T=0.5)
+    assert d == pytest.approx(0.7791, abs=0.001)
+
+def test_gamma():
+    g = gamma(S=42, K=40, r=0.10, sigma=0.20, T=0.5)
+    assert g == pytest.approx(0.0500, abs=0.001)
+
+def test_vega():
+    v = vega(S=42, K=40, r=0.10, sigma=0.20, T=0.5)
+    assert v == pytest.approx(8.81, abs=0.01)
