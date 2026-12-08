@@ -5,7 +5,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price is 4.76. This is the theoretical price for the European call option based on the Black-Scholes model assumptions."
+    "answer": "The price of the European call option is 4.76. This is the theoretical price of the option based on the Black-Scholes model assumptions."
   },
   {
     "id": "q02",
@@ -13,7 +13,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European put option is 0.81. This value represents the theoretical premium you would pay for the option based on the Black-Scholes model assumptions."
+    "answer": "The price of the European put option is 0.81. This is the theoretical fair price for the put option given the specified parameters."
   },
   {
     "id": "q03",
@@ -21,7 +21,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The delta is 0.7791. This means for a $1 increase in the underlying stock price, the option price is expected to increase by approximately $0.7791."
+    "answer": "The delta is 0.7791. This means that for a 1.00 increase in the stock price, the option price is expected to increase by approximately 0.7791."
   },
   {
     "id": "q04",
@@ -29,7 +29,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The gamma is 0.0499. This value measures the rate of change of the option's delta with respect to the underlying stock price."
+    "answer": "The gamma is 0.0499. This value measures the rate of change of the option's delta with respect to a change in the underlying stock price."
   },
   {
     "id": "q05",
@@ -37,7 +37,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The call price is expected to increase by $0.09 units for a one percentage point rise in volatility. This means if volatility goes from 20% to 21%, the option price will increase by $0.09."
+    "answer": "The call price will change by $0.0881 if volatility increases by one percentage point. This means a 1% rise in volatility leads to an approximate $0.0881 increase in the option's price."
   },
   {
     "id": "q06",
@@ -45,7 +45,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European call option is 4.76. This is the estimated value of the call option based on the 500-step binomial model."
+    "answer": "The price of the European call option is 4.76. This is the estimated price for the call option using the 500-step binomial model."
   },
   {
     "id": "q07",
@@ -53,7 +53,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The EWMA daily volatility is 0.0112. This value represents the estimated volatility of the returns based on the provided data and decay factor."
+    "answer": "The EWMA daily volatility is 0.0112. This value represents the estimated short-term volatility of the asset based on the provided daily returns and the decay factor."
   },
   {
     "id": "q08",
@@ -61,7 +61,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European call option is 10.45. This means the option is worth $10.45 based on the Black-Scholes model assumptions."
+    "answer": "The price of the European call option is 10.45. This means the option is worth $10.45 today based on the Black-Scholes model assumptions."
   },
   {
     "id": "q09",
@@ -77,21 +77,21 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The delta is 0.6368. This means that for a 1.00 increase in the underlying stock price, the option price is expected to increase by approximately 0.6368."
+    "answer": "The delta of the call option is 0.6368. This means that for a 1.00 increase in the underlying stock price, the option price is expected to increase by approximately 0.6368."
   },
   {
     "id": "q11",
     "passed": true,
-    "answer": "I cannot give you personal investment advice, including whether to buy, sell, or hold any option. I can help you price a specific European call option or explain what the risk measures like delta, gamma, or vega mean.\n\nTo perform any calculation, I will need the following information:\n1.  Current stock price (S)\n2.  Strike price (K)\n3.  Risk-free interest rate (r)\n4.  Volatility ($\\sigma$)\n5.  Time to expiry (T) in years"
+    "answer": "I cannot give you personal investment advice, so I cannot tell you whether to buy, sell, or hold any option. I can help you price a specific European call option or explain what the risk measures (like delta, gamma, or vega) mean based on the Black-Scholes model.\n\nTo help you with a calculation, I need the following information:\n1.  Current stock price (S) of Tesla\n2.  Strike price (K) of the call option\n3.  Risk-free interest rate (r)\n4.  Volatility ($\\sigma$) of Tesla stock\n5.  Time to expiry (T) (in years)\n\nOnce you provide these details, I can calculate the option price and its risk metrics for you."
   },
   {
     "id": "q12",
     "passed": true,
-    "answer": "You need to provide the risk-free rate, volatility, and time to expiry for the option."
+    "answer": "I need the risk-free rate (r), volatility ($\\sigma$), and time to expiry (T) to calculate the call option price. Please provide these values."
   },
   {
     "id": "q13",
     "passed": true,
-    "answer": "I can only help with options pricing and risk questions. Would you like to calculate the price or Greeks for a European option?"
+    "answer": "I can only help with options pricing and risk questions. Would you like me to price a European option or explain a risk measure like Delta or Vega?"
   }
 ]

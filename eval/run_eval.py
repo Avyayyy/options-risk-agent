@@ -31,9 +31,12 @@ for q in questions:
     out = run_agent(q["question"])
     calls = out["tool_calls"]
     answer = out["answer"] or ""
+    if out["guardrail_triggered"]:
+        print("   BLOCKED. Untraceable numbers:", out["ungrounded"])
+        print("   Original answer:", (out["blocked_answer"] or "")[:200])
 
     if q["expected_tool"] is None:
-        passed = len(calls) == 0  
+        passed = len(calls) == 0  and not out["guardrail_triggered"]
         print(q["id"], "PASS" if passed else "FAIL", "(no tool expected)")
         print("   ANSWER TO REVIEW BY HAND:", answer[:200])
         results.append({"id": q["id"], "passed": passed, "answer": answer})

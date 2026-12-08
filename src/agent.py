@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from src.tools import TOOLS
 from src.tool_schemas import TOOL_SCHEMAS
+from src.guardrails import ungrounded_numbers
 
 load_dotenv()
 client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
@@ -34,8 +35,10 @@ UNITS AND REPORTING
 - The vega tool returns the change in option price for a change of 1.00 in volatility
   (100 percentage points). If the user asks about a one percentage point move, divide
   the vega result by 100 and say clearly which unit you are reporting.
-- Report option prices to 2 decimal places, Greeks to 4 decimal places, and
-  volatility to 4 decimal places as a decimal (for example 0.0112, about 1.12%).
+- Report option prices to 2 decimal places. Report Greeks, and any change in an
+  option's price estimated from a Greek (including vega per percentage point), to
+  4 decimal places. Report volatility to 4 decimal places as a decimal (for example
+  0.0112, about 1.12%).
 - Briefly say what the number means in plain words, in one or two sentences.
   Keep answers short and do not repeat the question.
 
@@ -63,17 +66,28 @@ def run_agent(question, max_steps=5):
         msg = response.choices[0].message
 
         if not msg.tool_calls:  # the model wrote a final answer
-            return {"answer": msg.content, "tool_calls": calls_made}
-
+            bad = ungrounded_numbers(msg.content or "", calls_made)
+            if bad:  # some number can't be traced to a tool
+                return {
+                    "answer": "I couldn't verify every number in my answer against "
+                              "the calculation tools, so I'm not showing it.",
+                    "tool_calls": calls_made,
+                    "guardrail_triggered": True,
+                    "blocked_answer": msg.content,
+                    "ungrounded": bad,
+                }
+            return {"answer": msg.content, "tool_calls": calls_made,
+                    "guardrail_triggered": False}
+        
         messages.append(msg)  # keep the model's tool request in the history
         for call in msg.tool_calls:
             name = call.function.name
             args = json.loads(call.function.arguments)  # turn the JSON string call.function.arguments into a dictionary
-            calls_made.append({"name": name, "args": args})
             try:
                 result = TOOLS[name](**args)  # run the right function from TOOLS with **args
             except Exception as e:
                 result = f"Error: {e}"
+            calls_made.append({"name": name, "args": args, "result": result})
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": str(result)})
 
