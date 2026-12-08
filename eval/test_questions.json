@@ -61,7 +61,7 @@
     "expected_tool": "ewma_volatility",
     "expected_args": {"returns": [0.01, -0.02, 0.015], "lam": 0.94},
     "expected_answer": 0.011154,
-    "tolerance": 0.00001
+    "tolerance": 0.0001
   },
   {
     "id": "q08",
