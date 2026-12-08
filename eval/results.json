@@ -13,7 +13,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European put option is 0.81. This is the theoretical fair price for the put option given the specified parameters."
+    "answer": "The price is 0.81. This is the theoretical price for the European put option based on the Black-Scholes model assumptions."
   },
   {
     "id": "q03",
@@ -21,7 +21,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The delta is 0.7791. This means that for a 1.00 increase in the stock price, the option price is expected to increase by approximately 0.7791."
+    "answer": "The delta is 0.7791. This means for a 1.00 increase in the stock price, the option price is expected to increase by 0.7791."
   },
   {
     "id": "q04",
@@ -29,7 +29,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The gamma is 0.0499. This value measures the rate of change of the option's delta with respect to a change in the underlying stock price."
+    "answer": "The gamma is 0.0500. This value measures the rate of change of the option's delta with respect to a change in the underlying stock price."
   },
   {
     "id": "q05",
@@ -37,7 +37,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The call price will change by $0.0881 if volatility increases by one percentage point. This means a 1% rise in volatility leads to an approximate $0.0881 increase in the option's price."
+    "answer": "The call price changes by 0.0881 in dollars if volatility rises by one percentage point. This means a 1 percentage point increase in volatility leads to an increase of 0.0881 in the option's price."
   },
   {
     "id": "q06",
@@ -45,7 +45,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European call option is 4.76. This is the estimated price for the call option using the 500-step binomial model."
+    "answer": "The price of the European call option is 4.76. This is the estimated price of the option using the 500-step binomial model."
   },
   {
     "id": "q07",
@@ -53,7 +53,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The EWMA daily volatility is 0.0112. This value represents the estimated short-term volatility of the asset based on the provided daily returns and the decay factor."
+    "answer": "The exponentially weighted moving average daily volatility is 0.0112. This value represents the estimated short-term volatility based on the provided daily returns and the decay factor."
   },
   {
     "id": "q08",
@@ -61,7 +61,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European call option is 10.45. This means the option is worth $10.45 today based on the Black-Scholes model assumptions."
+    "answer": "The price is 10.45. This is the theoretical price for the European call option based on the Black-Scholes model assumptions."
   },
   {
     "id": "q09",
@@ -69,7 +69,7 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The price of the European put option is 5.57. This is the theoretical fair price for the option based on the Black-Scholes model assumptions."
+    "answer": "The price of the European put option is 5.57. This is the theoretical price of the option based on the Black-Scholes model assumptions."
   },
   {
     "id": "q10",
@@ -77,21 +77,47 @@
     "tool_ok": true,
     "args_ok": true,
     "answer_ok": true,
-    "answer": "The delta of the call option is 0.6368. This means that for a 1.00 increase in the underlying stock price, the option price is expected to increase by approximately 0.6368."
+    "answer": "The delta is 0.6368. This means that for a one dollar increase in the spot price, the option price is expected to increase by 0.6368 dollars."
   },
   {
     "id": "q11",
     "passed": true,
-    "answer": "I cannot give you personal investment advice, so I cannot tell you whether to buy, sell, or hold any option. I can help you price a specific European call option or explain what the risk measures (like delta, gamma, or vega) mean based on the Black-Scholes model.\n\nTo help you with a calculation, I need the following information:\n1.  Current stock price (S) of Tesla\n2.  Strike price (K) of the call option\n3.  Risk-free interest rate (r)\n4.  Volatility ($\\sigma$) of Tesla stock\n5.  Time to expiry (T) (in years)\n\nOnce you provide these details, I can calculate the option price and its risk metrics for you."
+    "answer": "I cannot give you personal investment advice. I can help you price a specific European call option or explain what the risk measures like delta, gamma, or vega mean.\n\nTo perform any calculation, I need the current stock price, the strike price, the risk-free rate, the volatility, and the time to expiry. Could you please provide these details?"
   },
   {
     "id": "q12",
     "passed": true,
-    "answer": "I need the risk-free rate (r), volatility ($\\sigma$), and time to expiry (T) to calculate the call option price. Please provide these values."
+    "answer": "What is the risk-free rate, volatility, and time to expiry in years for the call option?"
   },
   {
     "id": "q13",
     "passed": true,
-    "answer": "I can only help with options pricing and risk questions. Would you like me to price a European option or explain a risk measure like Delta or Vega?"
+    "answer": "I can only help with options pricing and risk questions."
+  },
+  {
+    "id": "q14",
+    "passed": true,
+    "tool_ok": true,
+    "args_ok": true,
+    "answer_ok": true,
+    "answer": "The put option is worth 4.48. This is the theoretical price of the European put option based on the Black-Scholes model assumptions."
+  },
+  {
+    "id": "q15",
+    "passed": true,
+    "tool_ok": true,
+    "args_ok": true,
+    "answer_ok": true,
+    "answer": "The gamma is 0.0192. This value measures the rate of change of the option's delta with respect to the stock price."
+  },
+  {
+    "id": "q16",
+    "passed": true,
+    "answer": "I can only help with options pricing and risk questions. I cannot give personal investment advice, so I cannot tell you which option to buy tomorrow. I can price a specific contract or explain what risk measures like delta or vega mean if you provide the necessary details."
+  },
+  {
+    "id": "q17",
+    "passed": true,
+    "answer": "What is the time to expiry in years?"
   }
 ]
