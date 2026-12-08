@@ -7,8 +7,10 @@ def numbers_in(text):
 def is_close(n, a):
     return abs(n - a) <= 0.0001 or (n != 0 and abs((n - a) / n) <= 0.005)
 
-def ungrounded_numbers(answer, tool_calls):
+def ungrounded_numbers(answer, tool_calls, user_text=""):
     allowed = [0, 1, 100]  # harmless numbers like "1 year" or "100 percentage points"
+    for x in numbers_in(user_text):
+        allowed += [x, x / 100, x * 100]  # numbers the user typed, and their percent forms
     for c in tool_calls:
         for v in c["args"].values():
             values = v if isinstance(v, list) else [v]

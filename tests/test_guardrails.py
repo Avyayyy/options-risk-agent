@@ -15,3 +15,8 @@ def test_invented_number_is_caught():
 def test_numbered_list_markers_ignored():
     answer = "I can't advise on that. I can help with:\n1. Pricing\n2. Greeks\n3. Volatility"
     assert ungrounded_numbers(answer, []) == []
+
+def test_numbers_the_user_typed_are_allowed():
+    user = "Price a call with spot 100, strike 105, rate 5%, vol 20%"
+    answer = "You gave spot 100, strike 105, rate 5% and vol 20%. How many years to expiry?"
+    assert ungrounded_numbers(answer, [], user) == []
