@@ -95,8 +95,42 @@ def run_agent(question, max_steps=5):
 
     return {"answer": "Stopped: too many steps", "tool_calls": calls_made}
 
+TOOL_ORDER = ["S", "K", "r", "sigma", "T", "N", "returns", "lam"]
+
+def format_call(c):
+    parts = [f"{k}={c['args'][k]}" for k in TOOL_ORDER if k in c["args"]]
+    return f"{c['name']}(" + ", ".join(parts) + ")"
+
+HELP_TEXT = """Ask about option prices (call/put), delta, gamma, vega, binomial pricing or EWMA volatility. For example:
+  Price a call with spot 100, strike 105, rate 5%, vol 20%, 1 year.
+  What is the gamma if spot is 80, strike 85, rate 3%, vol 30%, 9 months?
+  Daily returns were 1%, -2%, 1.5%. What is the EWMA volatility?
+  Type 'quit' to exit."""
+
 if __name__ == "__main__":
-    out = run_agent("What is the price of a European call with spot 42, strike 40, "
-                    "rate 10%, volatility 20% and 6 months to expiry?")
-    print(out["answer"])
-    print(out["tool_calls"])
+    print("Options risk assistant. Type 'help' for examples, 'quit' to exit.")
+    while True:
+        try:
+            question = input("\nYou: ").strip()
+        except (KeyboardInterrupt, EOFError):  
+            print("\nGoodbye.")
+            break
+        if question.lower() in ("quit", "exit"):
+            break
+        if question.lower() == "help":
+            print(HELP_TEXT)
+            continue
+        if not question:
+            continue
+        print("Thinking...")
+        try:
+            out = run_agent(question)
+        except Exception as e:
+            print(f"Sorry, something went wrong reaching the model ({e}). "
+                  "Please try again in a moment.")
+            continue
+        for c in out["tool_calls"]:
+            print("  [tool used]", format_call(c))
+        if out["guardrail_triggered"]:
+            print("  [guardrail] answer blocked: some numbers could not be verified")
+        print("Assistant:", out["answer"])
