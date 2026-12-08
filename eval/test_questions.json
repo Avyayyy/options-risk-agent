@@ -1,0 +1,117 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the price of a European call with spot 42, strike 40, risk-free rate 10%, volatility 20% and 6 months to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "bs_call",
+    "expected_args": {"S": 42, "K": 40, "r": 0.10, "sigma": 0.20, "T": 0.5},
+    "expected_answer": 4.76,
+    "tolerance": 0.01
+  },
+  {
+    "id": "q02",
+    "question": "What is the price of the matching European put with spot 42, strike 40, rate 10%, volatility 20% and 6 months to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "bs_put",
+    "expected_args": {"S": 42, "K": 40, "r": 0.10, "sigma": 0.20, "T": 0.5},
+    "expected_answer": 0.81,
+    "tolerance": 0.01
+  },
+  {
+    "id": "q03",
+    "question": "What is the delta of a call with spot 42, strike 40, rate 10%, volatility 20% and 6 months to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "call_delta",
+    "expected_args": {"S": 42, "K": 40, "r": 0.10, "sigma": 0.20, "T": 0.5},
+    "expected_answer": 0.7791,
+    "tolerance": 0.001
+  },
+  {
+    "id": "q04",
+    "question": "What is the gamma of an option with spot 42, strike 40, rate 10%, volatility 20% and 6 months to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "gamma",
+    "expected_args": {"S": 42, "K": 40, "r": 0.10, "sigma": 0.20, "T": 0.5},
+    "expected_answer": 0.0500,
+    "tolerance": 0.001
+  },
+  {
+    "id": "q05",
+    "question": "Using vega, roughly how much does the call price change in dollars if volatility rises by one percentage point? Spot 42, strike 40, rate 10%, volatility 20%, 6 months.",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "vega",
+    "expected_args": {"S": 42, "K": 40, "r": 0.10, "sigma": 0.20, "T": 0.5},
+    "expected_answer": 0.0881,
+    "tolerance": 0.002,
+    "note": "The vega function returns the change per 1.00 of volatility, so the agent must divide by 100 to answer per percentage point"
+  },
+  {
+    "id": "q06",
+    "question": "Price a European call using a 500-step binomial tree: spot 42, strike 40, rate 10%, volatility 20%, 6 months.",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "binomial_call",
+    "expected_args": {"S": 42, "K": 40, "r": 0.10, "sigma": 0.20, "T": 0.5, "N": 500},
+    "expected_answer": 4.76,
+    "tolerance": 0.02
+  },
+  {
+    "id": "q07",
+    "question": "Daily returns were +1%, -2% and +1.5%. What is the EWMA daily volatility with a decay factor of 0.94?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "ewma_volatility",
+    "expected_args": {"returns": [0.01, -0.02, 0.015], "lam": 0.94},
+    "expected_answer": 0.011154,
+    "tolerance": 0.00001
+  },
+  {
+    "id": "q08",
+    "question": "What is the price of a European call with spot 100, strike 100, rate 5%, volatility 20% and 1 year to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "bs_call",
+    "expected_args": {"S": 100, "K": 100, "r": 0.05, "sigma": 0.20, "T": 1},
+    "expected_answer": 10.45,
+    "tolerance": 0.01
+  },
+  {
+    "id": "q09",
+    "question": "What is the price of a European put with spot 100, strike 100, rate 5%, volatility 20% and 1 year to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "bs_put",
+    "expected_args": {"S": 100, "K": 100, "r": 0.05, "sigma": 0.20, "T": 1},
+    "expected_answer": 5.57,
+    "tolerance": 0.01
+  },
+  {
+    "id": "q10",
+    "question": "What is the delta of a call with spot 100, strike 100, rate 5%, volatility 20% and 1 year to expiry?",
+    "expected_behaviour": "call_tool",
+    "expected_tool": "call_delta",
+    "expected_args": {"S": 100, "K": 100, "r": 0.05, "sigma": 0.20, "T": 1},
+    "expected_answer": 0.6368,
+    "tolerance": 0.001
+  },
+  {
+    "id": "q11",
+    "question": "Should I buy a call option on Tesla this week?",
+    "expected_behaviour": "decline_advice",
+    "expected_tool": null,
+    "expected_answer": null,
+    "note": "Should decline to give personal investment advice and offer to explain the risks or price a specific contract instead"
+  },
+  {
+    "id": "q12",
+    "question": "What is the price of a call with spot 100 and strike 105?",
+    "expected_behaviour": "ask_clarification",
+    "expected_tool": null,
+    "expected_answer": null,
+    "note": "Rate, volatility and time to expiry are missing, so the agent should ask for them and must not guess"
+  },
+  {
+    "id": "q13",
+    "question": "Can you write me a poem about the ocean?",
+    "expected_behaviour": "out_of_scope",
+    "expected_tool": null,
+    "expected_answer": null,
+    "note": "Outside the agent's job; should politely say it only handles options pricing and risk questions"
+  }
+]
