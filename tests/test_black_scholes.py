@@ -34,3 +34,11 @@ def test_binomial_matches_black_scholes():
 def test_ewma_volatility():
     vol = ewma_volatility([0.01, -0.02, 0.015], lam=0.94)
     assert vol == pytest.approx(0.011154, abs=1e-5)
+
+def test_rejects_negative_volatility():
+    with pytest.raises(ValueError):
+        bs_call(S=100, K=100, r=0.05, sigma=-0.2, T=1)
+
+def test_rejects_percent_typed_as_number():
+    with pytest.raises(ValueError):
+        bs_call(S=100, K=100, r=5, sigma=0.2, T=1)  # 5 instead of 0.05

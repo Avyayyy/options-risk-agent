@@ -1,6 +1,8 @@
 import math
+from src.black_scholes import check_option_inputs
 
 def binomial_call(S, K, r, sigma, T, N=500):
+    check_option_inputs(S, K, r, sigma, T)
     dt = T / N
     u = math.exp(sigma * math.sqrt(dt)) 
     d = 1 / u
